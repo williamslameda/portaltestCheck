@@ -1,0 +1,39 @@
+import { AnyAction, configureStore } from '@reduxjs/toolkit'
+import { setupListeners } from '@reduxjs/toolkit/query'
+import { portalAlfa } from './services/portalAlfa'
+import modeloReducer from './slices/modeloSlice'
+import ocInfoSlice from './slices/ocInfoSlices'
+import ordenCompraSlice from './slices/ordenCompraSlice'
+import hesSliceReducer from './slices/hesSlice'
+import hesInfoSliceReducer from './slices/hesInfoSlices'
+import SolicitudComprasInfoSlice from './slices/solicitudCompraInfoSlices'
+ import SolicitudCompraSlice from './slices/solicitudCompraSlice'
+import solicitudInfoReducer from './slices/solicitudCompraInfoSlices';
+import solicitudCompraReducer from './slices/solicitudCompraSlice';
+import userFieldsSlice from './slices/userFieldsSlice'
+import campousuarioSlice from './slices/campousuarioSlice'
+
+
+// ...
+
+
+export function getStore () {
+  return  configureStore({
+    reducer: {
+      portalAlfa: portalAlfa.reducer,
+    },
+    middleware: (getDefaultMiddleware) =>
+      getDefaultMiddleware().concat( portalAlfa.middleware),
+  })
+
+}
+ 
+
+export const store = getStore()
+
+// Infer the `RootState` and `AppDispatch` types from the store itself
+export type RootState = ReturnType<typeof store.getState>
+// Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
+export type AppDispatch = typeof store.dispatch
+
+setupListeners(store.dispatch)

@@ -1,0 +1,50 @@
+.super-button span{
+    font-size: 25px !important;
+}
+
+.super-button:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.super-button:active {
+    box-shadow: none !important;
+}
+
+.super-button {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.super-button:focus,
+.super-button:active,
+.super-button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    background-color: inherit !important;
+}
+
+.menu-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 85%;
+  }
+  
+  .menu-content {
+    flex-grow: 1; 
+    overflow-y: auto; 
+    max-height: calc(100vh - 120px); 
+    padding-right: 5px; 
+  }
+  
+  .menu-footer {
+    padding-top: 10px;
+    border-top: 1px solid #ccc; 
+    background-color: white; 
+  }
+  
+
+  
+  
+
+

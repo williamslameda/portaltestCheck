@@ -1,0 +1,9 @@
+{
+    "schemaFile": "./api.json",
+    "apiFile": "./app/redux/services/portalAlfa.ts",
+    "apiImport": "portalAlfa",
+    "outputFile": "./app/redux/services/endpointsApi.ts",
+    "exportName": "endpointsApi",
+    "hooks": { "queries": true, "lazyQueries": true, "mutations": true },
+    "tag": true
+  }

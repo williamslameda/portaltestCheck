@@ -1,0 +1,2557 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "ApiAlfaChilena",
+    "version": "1.0"
+  },
+  "paths": {
+    "/api/v1/banks": {
+      "get": {
+        "tags": [
+          "Banks"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetBanksResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/branches": {
+      "get": {
+        "tags": [
+          "Branches"
+        ],
+        "parameters": [
+          {
+            "name": "bplCode",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "bplName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "blpDescription",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "sizePage",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetBranchesListResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/business-partners": {
+      "get": {
+        "tags": [
+          "BusinessPartners"
+        ],
+        "parameters": [
+          {
+            "name": "bCardCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bCardName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "sizePage",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessPartnersResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "BusinessPartners"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBusinessPartnersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateBusinessPartnersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/currencies": {
+      "get": {
+        "tags": [
+          "Currencies"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/item": {
+      "post": {
+        "tags": [
+          "Items"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateItemsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateItemsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/items": {
+      "get": {
+        "tags": [
+          "Items"
+        ],
+        "parameters": [
+          {
+            "name": "itemName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "itemCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "sizePage",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetItemsResponsePagedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/partnerGroups": {
+      "get": {
+        "tags": [
+          "PartnerGroups"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetPartnerGroupsResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/precalculos": {
+      "get": {
+        "tags": [
+          "Precalculo"
+        ],
+        "parameters": [
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "docStatus",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GetPrecalculosListResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Precalculo"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePrecalculoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatePrecalculoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/precalculos/{id}": {
+      "get": {
+        "tags": [
+          "Precalculo"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPrecalculoByIdResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Precalculo"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Precalculo"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePrecalculoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatePrecalculoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "parameters": [
+          {
+            "name": "projectName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "sizePage",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetProjectsResponsePagedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{id}": {
+      "patch": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "GetUserById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "GetUsers",
+        "parameters": [
+          {
+            "name": "filtroNombre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filtroPerfil",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filtroLineaNegocio",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soloActivos",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserListResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "CreateUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/leader/{leaderId}/team": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "GetTeam",
+        "parameters": [
+          {
+            "name": "leaderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMemberResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/mis-permisos": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "GetMyPermissions",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMyPermissionsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/available-leaders": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "GetAvailableLeaders",
+        "parameters": [
+          {
+            "name": "idLineaNegocio",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvailableLeaderResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{userId}/leader": {
+      "patch": {
+        "tags": [
+          "Users"
+        ],
+        "operationId": "AssignLeader",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignLeaderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/warehouses": {
+      "get": {
+        "tags": [
+          "Warehouses"
+        ],
+        "parameters": [
+          {
+            "name": "itemCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "warehouseCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "warehouseName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "sizePage",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetWarehouseResponsePagedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssignLeaderRequest": {
+        "type": "object",
+        "properties": {
+          "liderAsignado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AvailableLeaderResponse": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codigoLineaNegocio": {
+            "type": "string"
+          },
+          "descripcionLineaNegocio": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "BusinessPartnersResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetBusinessPartnersResponse"
+            }
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sizePage": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateBusinessPartnersRequest": {
+        "type": "object",
+        "properties": {
+          "cardCode": {
+            "type": "string"
+          },
+          "cardName": {
+            "type": "string"
+          },
+          "cardType": {
+            "type": "string"
+          },
+          "federalTaxID": {
+            "type": "string"
+          },
+          "groupCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "emailAddress": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "debitorAccount": {
+            "type": "string"
+          },
+          "payTermsGrpCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bankCode": {
+            "type": "string"
+          },
+          "accountNo": {
+            "type": "string"
+          },
+          "accountName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateBusinessPartnersResponse": {
+        "type": "object",
+        "properties": {
+          "cardCode": {
+            "type": "string"
+          },
+          "cardName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateItemsRequest": {
+        "type": "object",
+        "properties": {
+          "codigoArtiuclo": {
+            "type": "string"
+          },
+          "descripcionArticulo": {
+            "type": "string"
+          },
+          "precioUnitario": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateItemsResponse": {
+        "type": "object",
+        "properties": {
+          "codigoArtiuclo": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePrecalculoDetalleRequest": {
+        "required": [
+          "cantidad",
+          "costoTotal",
+          "costoUnitario",
+          "descripcion",
+          "idLinea"
+        ],
+        "type": "object",
+        "properties": {
+          "idLinea": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "articuloSap": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "descripcion": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoUnitario": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "esArticuloManual": {
+            "type": "boolean"
+          },
+          "ordenItem": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePrecalculoRequest": {
+        "required": [
+          "cliente",
+          "dosis",
+          "nombrePrecalculo",
+          "observacion"
+        ],
+        "type": "object",
+        "properties": {
+          "nombrePrecalculo": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "cliente": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "dosis": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "observacion": {
+            "maxLength": 254,
+            "minLength": 0,
+            "type": "string"
+          },
+          "articuloFabricar": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tieneRecetaSap": {
+            "type": "boolean"
+          },
+          "activo": {
+            "type": "boolean"
+          },
+          "detalles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatePrecalculoDetalleRequest"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreatePrecalculoResponse": {
+        "type": "object",
+        "properties": {
+          "idPrecalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombrePrecalculo": {
+            "type": "string"
+          },
+          "totalCosto": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateUserRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "liderAsignado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "permisosGenerales": {
+            "$ref": "#/components/schemas/PermisosGeneralesDto"
+          },
+          "permisosDesarrollo": {
+            "$ref": "#/components/schemas/PermisosDesarrolloDto"
+          },
+          "permisosCalidad": {
+            "$ref": "#/components/schemas/PermisosCalidadDto"
+          },
+          "permisosProduccion": {
+            "$ref": "#/components/schemas/PermisosProduccionDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetBanksResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetBranchesListResponse": {
+        "type": "object",
+        "properties": {
+          "bplId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bplName": {
+            "type": "string"
+          },
+          "blpDescription": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetBusinessPartnersResponse": {
+        "type": "object",
+        "properties": {
+          "cardCode": {
+            "type": "string"
+          },
+          "cardName": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetItemsResponse": {
+        "type": "object",
+        "properties": {
+          "itemCode": {
+            "type": "string"
+          },
+          "itemName": {
+            "type": "string"
+          },
+          "movingAveragePrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "avgStdPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetItemsResponsePagedResponse": {
+        "required": [
+          "currentPage",
+          "data",
+          "pageSize",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetItemsResponse"
+            }
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetMyPermissionsResponse": {
+        "type": "object",
+        "properties": {
+          "perfil": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lineaNegocio": {
+            "type": "string"
+          },
+          "permisosGenerales": {
+            "$ref": "#/components/schemas/PermisosGeneralesDto"
+          },
+          "desarrollo": {
+            "$ref": "#/components/schemas/PermisosDesarrolloDto"
+          },
+          "calidad": {
+            "$ref": "#/components/schemas/PermisosCalidadDto"
+          },
+          "produccion": {
+            "$ref": "#/components/schemas/PermisosProduccionDto"
+          },
+          "precalculos": {
+            "$ref": "#/components/schemas/PermisosPrecalculosDto"
+          },
+          "recetas": {
+            "$ref": "#/components/schemas/PermisosRecetasDto"
+          },
+          "planesCalidad": {
+            "$ref": "#/components/schemas/PermisosPlanesCalidadDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetPartnerGroupsResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetPrecalculoByIdResponse": {
+        "type": "object",
+        "properties": {
+          "idPrecalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombrePrecalculo": {
+            "type": "string"
+          },
+          "cliente": {
+            "type": "string"
+          },
+          "dosis": {
+            "type": "string"
+          },
+          "observacion": {
+            "type": "string"
+          },
+          "articuloFabricar": {
+            "type": "string",
+            "nullable": true
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estadoAprobacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "observacionAprobacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "usuarioCreacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usuarioAprobacion": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaAprobacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "tieneRecetaSap": {
+            "type": "boolean"
+          },
+          "activo": {
+            "type": "boolean"
+          },
+          "fechaModificacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "usuarioModificacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "detalles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetPrecalculoDetalleByIdResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetPrecalculoDetalleByIdResponse": {
+        "type": "object",
+        "properties": {
+          "idDetalle": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idLinea": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "articuloSap": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoUnitario": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "esArticuloManual": {
+            "type": "boolean"
+          },
+          "ordenItem": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetPrecalculoDetalleResponse": {
+        "type": "object",
+        "properties": {
+          "idDetalle": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPrecalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idLinea": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "articuloSap": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoUnitario": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "esArticuloManual": {
+            "type": "boolean"
+          },
+          "ordenItem": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetPrecalculosListResponse": {
+        "type": "object",
+        "properties": {
+          "idPrecalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombrePrecalculo": {
+            "type": "string"
+          },
+          "cliente": {
+            "type": "string"
+          },
+          "dosis": {
+            "type": "string"
+          },
+          "observacion": {
+            "type": "string"
+          },
+          "articuloFabricar": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "estadoAprobacion": {
+            "type": "string"
+          },
+          "observacionAprobacion": {
+            "type": "string"
+          },
+          "usuarioCreacion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usuarioAprobacion": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaAprobacion": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "tieneRecetaSap": {
+            "type": "boolean"
+          },
+          "activo": {
+            "type": "boolean"
+          },
+          "detalles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetPrecalculoDetalleResponse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetProjectsResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetProjectsResponsePagedResponse": {
+        "required": [
+          "currentPage",
+          "data",
+          "pageSize",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetProjectsResponse"
+            }
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetWarehouseResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GetWarehouseResponsePagedResponse": {
+        "required": [
+          "currentPage",
+          "data",
+          "pageSize",
+          "totalRecords"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetWarehouseResponse"
+            }
+          },
+          "totalRecords": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "currentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "additionalProperties": { }
+      },
+      "PerfilUsuario": {
+        "enum": [
+          "Ingeniero",
+          "Lider",
+          "Gerente",
+          "Manager",
+          "Administrador"
+        ],
+        "type": "string"
+      },
+      "PermisosCalidadDto": {
+        "type": "object",
+        "properties": {
+          "tieneAcceso": {
+            "type": "boolean"
+          },
+          "creaOrdenesCalidad": {
+            "type": "boolean"
+          },
+          "liberaLotes": {
+            "type": "boolean"
+          },
+          "revalidaLotes": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosDesarrolloDto": {
+        "type": "object",
+        "properties": {
+          "tieneAcceso": {
+            "type": "boolean"
+          },
+          "creaPrecalculos": {
+            "type": "boolean"
+          },
+          "creaPlanesCalidad": {
+            "type": "boolean"
+          },
+          "creaFichasTecnicas": {
+            "type": "boolean"
+          },
+          "creaNormasElaboracion": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosGeneralesDto": {
+        "type": "object",
+        "properties": {
+          "activo": {
+            "type": "boolean"
+          },
+          "aprobador": {
+            "type": "boolean"
+          },
+          "soloLectura": {
+            "type": "boolean"
+          },
+          "accesoFull": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosPlanesCalidadDto": {
+        "type": "object",
+        "properties": {
+          "puedeCrear": {
+            "type": "boolean"
+          },
+          "puedeModificar": {
+            "type": "boolean"
+          },
+          "puedeEliminar": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosPrecalculosDto": {
+        "type": "object",
+        "properties": {
+          "puedeCrear": {
+            "type": "boolean"
+          },
+          "puedeEliminar": {
+            "type": "boolean"
+          },
+          "puedeModificarAprobados": {
+            "type": "boolean"
+          },
+          "puedeDescargarExcel": {
+            "type": "boolean"
+          },
+          "puedeVerTodos": {
+            "type": "boolean"
+          },
+          "puedeEnviarAAprobacion": {
+            "type": "boolean"
+          },
+          "puedeCrearRecetaSap": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosProduccionDto": {
+        "type": "object",
+        "properties": {
+          "tieneAcceso": {
+            "type": "boolean"
+          },
+          "imprimeEtiquetas": {
+            "type": "boolean"
+          },
+          "imprimeTarjas": {
+            "type": "boolean"
+          },
+          "registraControlProductivo": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PermisosRecetasDto": {
+        "type": "object",
+        "properties": {
+          "puedeVisualizar": {
+            "type": "boolean"
+          },
+          "puedeModificar": {
+            "type": "boolean"
+          },
+          "puedeEliminar": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PreCalculateStateEnum": {
+        "enum": [
+          "Pending",
+          "Draft",
+          "Aproved",
+          "Rejected"
+        ],
+        "type": "string"
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
+      },
+      "TeamMemberResponse": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "username": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codigoLineaNegocio": {
+            "type": "string"
+          },
+          "descripcionLineaNegocio": {
+            "type": "string"
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "activo": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdatePrecalculoDetalleRequest": {
+        "required": [
+          "cantidad",
+          "costoTotal",
+          "costoUnitario",
+          "descripcion",
+          "idLinea"
+        ],
+        "type": "object",
+        "properties": {
+          "idLinea": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "articuloSap": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "descripcion": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "cantidad": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoUnitario": {
+            "type": "number",
+            "format": "double"
+          },
+          "costoTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "esArticuloManual": {
+            "type": "boolean"
+          },
+          "ordenItem": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdatePrecalculoRequest": {
+        "type": "object",
+        "properties": {
+          "nombrePrecalculo": {
+            "type": "string",
+            "nullable": true
+          },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "dosis": {
+            "type": "string",
+            "nullable": true
+          },
+          "observacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "articuloFabricar": {
+            "type": "string",
+            "nullable": true
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "estadoAprobacion": {
+            "$ref": "#/components/schemas/PreCalculateStateEnum"
+          },
+          "observacionAprobacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "usuarioAprobacion": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "tieneRecetaSap": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "activo": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "detalles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdatePrecalculoDetalleRequest"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdatePrecalculoResponse": {
+        "type": "object",
+        "properties": {
+          "idPrecalculo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nombrePrecalculo": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateUserRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "nullable": true
+          },
+          "nombre": {
+            "type": "string",
+            "nullable": true
+          },
+          "correo": {
+            "type": "string",
+            "nullable": true
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "liderAsignado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "permisosGenerales": {
+            "$ref": "#/components/schemas/PermisosGeneralesDto"
+          },
+          "permisosDesarrollo": {
+            "$ref": "#/components/schemas/PermisosDesarrolloDto"
+          },
+          "permisosCalidad": {
+            "$ref": "#/components/schemas/PermisosCalidadDto"
+          },
+          "permisosProduccion": {
+            "$ref": "#/components/schemas/PermisosProduccionDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserListResponse": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "username": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "codigoLineaNegocio": {
+            "type": "string",
+            "nullable": true
+          },
+          "descripcionLineaNegocio": {
+            "type": "string",
+            "nullable": true
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "activo": {
+            "type": "boolean"
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserResponse": {
+        "type": "object",
+        "properties": {
+          "idUsuario": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "username": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "idLineaNegocio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "codigoLineaNegocio": {
+            "type": "string"
+          },
+          "descripcionLineaNegocio": {
+            "type": "string"
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/PerfilUsuario"
+          },
+          "liderAsignado": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombreLider": {
+            "type": "string",
+            "nullable": true
+          },
+          "permisosGenerales": {
+            "$ref": "#/components/schemas/PermisosGeneralesDto"
+          },
+          "permisosDesarrollo": {
+            "$ref": "#/components/schemas/PermisosDesarrolloDto"
+          },
+          "permisosCalidad": {
+            "$ref": "#/components/schemas/PermisosCalidadDto"
+          },
+          "permisosProduccion": {
+            "$ref": "#/components/schemas/PermisosProduccionDto"
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaUltimaModificacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

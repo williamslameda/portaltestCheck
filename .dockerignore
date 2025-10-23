@@ -1,0 +1,38 @@
+# Dependencias
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# Archivos de construcción
+.next
+out
+dist
+build
+.turbo
+
+# Archivos de entorno local
+.env*.local
+
+# Archivos de desarrollo
+.git
+.github
+.vscode
+*.md
+LICENSE
+README.md
+.gitignore
+.eslintrc*
+.prettierrc*
+jest.config.*
+**/tests
+**/__tests__
+**/*.test.*
+**/*.spec.*
+
+# Otros archivos
+.DS_Store
+*.pem
+*.log
+coverage

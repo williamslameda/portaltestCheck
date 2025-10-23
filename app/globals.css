@@ -1,0 +1,149 @@
+body {
+    margin: 0;
+}
+
+.container {
+    max-width: 800px;
+}
+
+/* Agrega estos estilos en tu archivo CSS para personalizar más la timeline */
+
+.customized-timeline .p-timeline-event-content,
+.customized-timeline .p-timeline-event-opposite {
+    padding: 0 1rem;
+}
+
+.customized-timeline .p-timeline-event-connector {
+    background-color: #ddd;
+}
+
+.customized-timeline .p-timeline-event-marker {
+    border: 2px solid #ddd;
+}
+
+.customized-timeline .p-card {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.customized-timeline .p-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* Versión móvil */
+@media screen and (max-width: 576px) {
+    .customized-timeline .p-timeline-event-opposite {
+        display: none;
+    }
+}
+
+
+/* Estilos para navegación - Agregar a globals.css */
+
+/* Desktop Navigation Links */
+.nav-link {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-link-active {
+  background-color: #dbeafe; /* bg-blue-100 */
+  color: #1d4ed8; /* text-blue-700 */
+  border-bottom: 2px solid #3b82f6; /* border-blue-500 */
+}
+
+.nav-link-inactive {
+  color: #374151; /* text-gray-700 */
+}
+
+.nav-link-inactive:hover {
+  color: #2563eb; /* text-blue-600 */
+  background-color: #f9fafb; /* bg-gray-50 */
+}
+
+/* Sub Navigation Links */
+.sub-nav-link {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sub-nav-link-active {
+  background-color: #e5e7eb; /* bg-gray-200 */
+  color: #1f2937; /* text-gray-800 */
+  font-weight: 600;
+}
+
+.sub-nav-link-inactive {
+  color: #4b5563; /* text-gray-600 */
+}
+
+.sub-nav-link-inactive:hover {
+  color: #1f2937; /* text-gray-800 */
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
+
+/* Mobile Navigation Links */
+.mobile-nav-link {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mobile-nav-link-active {
+  background-color: #dbeafe; /* bg-blue-100 */
+  color: #1d4ed8; /* text-blue-700 */
+}
+
+.mobile-nav-link-inactive {
+  color: #374151; /* text-gray-700 */
+}
+
+.mobile-nav-link-inactive:hover {
+  background-color: #f3f4f6; /* bg-gray-100 */
+}
+
+/* Mobile Sub Navigation Links */
+.mobile-sub-nav-link {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.mobile-sub-nav-link-active {
+  background-color: #bfdbfe; /* bg-blue-200 */
+  color: #1e3a8a; /* text-blue-800 */
+  font-weight: 600;
+}
+
+.mobile-sub-nav-link-inactive {
+  color: #4b5563; /* text-gray-600 */
+}
+
+.mobile-sub-nav-link-inactive:hover {
+  background-color: #f9fafb; /* bg-gray-50 */
+}
+
+/* Utilidades adicionales si no las tienes */
+.transition-all-200 {
+  transition: all 0.2s ease;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+/* Responsive utilities para PrimeFlex */
+@media (max-width: 768px) {
+  .hidden.md\\:block {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .md\\:hidden {
+    display: none !important;
+  }
+  
+  .hidden.md\\:block {
+    display: block !important;
+  }
+}
